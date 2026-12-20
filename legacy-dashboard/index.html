@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal Dashboard modern untuk mengelola tugas, catatan, dan waktu Anda.">
+  <meta name="theme-color" content="#111318">
+  <title>Personal Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient background accents -->
+  <div class="ambient ambient--top" aria-hidden="true"></div>
+  <div class="ambient ambient--bottom" aria-hidden="true"></div>
+  <div class="ambient ambient--mid" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="header reveal">
+      <div class="header__brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-mark__dot"></span>
+        </div>
+        <div class="brand-name-wrap">
+          <span class="brand-name">Personal Dashboard</span>
+          <span class="brand-tag">Workspace</span>
+        </div>
+      </div>
+      <div class="header__date">
+        <span class="header__date-icon" aria-hidden="true">
+          <svg class="icon icon--muted" width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false">
+            <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span id="currentDate">Memuat tanggal...</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="hero reveal reveal-delay-1">
+        <p class="hero__eyebrow">
+          <span class="hero__eyebrow-line" aria-hidden="true"></span>
+          <span>Ruang fokus Anda</span>
+        </p>
+        <h1 class="hero__greeting">
+          <span id="greetingText">Selamat datang</span><span class="hero__greeting-accent">.</span>
+        </h1>
+        <p class="hero__subtext">Atur hari ini dengan tenang, satu tugas pada satu waktu.</p>
+      </section>
+
+      <div class="dashboard-grid">
+        <!-- Clock Card -->
+        <section class="card clock-card reveal reveal-delay-2" aria-labelledby="clock-label">
+          <div class="card__header">
+            <div class="card__title-wrap">
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M12 8v4l2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <div>
+                <p class="card__label" id="clock-label">Waktu Sekarang</p>
+                <p class="card__hint">Waktu lokal Anda</p>
+              </div>
+            </div>
+            <span class="live-badge">
+              <span class="live-badge__dot" aria-hidden="true"></span>
+              Live
+            </span>
+          </div>
+          <div class="clock-display">
+            <div class="clock-display__time" id="clockTime" aria-live="off">
+              <span id="clockHours">00</span><span class="clock-display__separator" id="clockSep1">:</span><span id="clockMinutes">00</span><span class="clock-display__separator clock-display__separator--seconds" id="clockSep2">:</span><span class="clock-display__seconds" id="clockSeconds">00</span>
+            </div>
+            <p class="clock-display__period" id="clockPeriod">—</p>
+          </div>
+          <div class="clock-meta">
+            <div class="clock-meta__item">
+              <span class="clock-meta__label">Hari ini</span>
+              <span class="clock-meta__value" id="clockDay">—</span>
+            </div>
+            <div class="clock-meta__divider" aria-hidden="true"></div>
+            <div class="clock-meta__item">
+              <span class="clock-meta__label">Minggu ke</span>
+              <span class="clock-meta__value" id="clockWeek">—</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Progress Card -->
+        <section class="card progress-card reveal reveal-delay-3" aria-labelledby="progress-label">
+          <div class="card__header">
+            <div class="card__title-wrap">
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 19h16M4 15l4-4 4 4 5-6 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div>
+                <p class="card__label" id="progress-label">Progress Hari Ini</p>
+                <p class="card__hint">Pantau penyelesaian tugas</p>
+              </div>
+            </div>
+            <div class="progress-percent-wrap">
+              <span class="progress-percent" id="progressPercent">0%</span>
+              <span class="progress-percent-label">selesai</span>
+            </div>
+          </div>
+
+          <div class="progress-visual">
+            <div class="progress-bar" role="progressbar" aria-label="Persentase tugas selesai" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progressBar">
+              <div class="progress-bar__fill" id="progressFill">
+                <span class="progress-bar__glow" aria-hidden="true"></span>
+              </div>
+            </div>
+            <p class="progress-message" id="progressMessage">Tambahkan tugas untuk mulai melacak progres.</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat">
+              <span class="stat__value" id="statTotal">0</span>
+              <span class="stat__label">Total tugas</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value stat__value--success" id="statDone">0</span>
+              <span class="stat__label">Selesai</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value stat__value--pending" id="statPending">0</span>
+              <span class="stat__label">Tersisa</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Todo Card -->
+        <section class="card todo-card reveal reveal-delay-4" aria-labelledby="todo-label">
+          <div class="card__header">
+            <div class="card__title-wrap">
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div>
+                <p class="card__label" id="todo-label">Daftar Tugas</p>
+                <p class="card__hint">Fokus pada yang penting</p>
+              </div>
+            </div>
+            <span class="count-pill" id="todoCount">0 tugas</span>
+          </div>
+
+          <form class="todo-form" id="todoForm" autocomplete="off">
+            <label class="sr-only" for="todoInput">Tambah tugas baru</label>
+            <div class="todo-form__field">
+              <span class="todo-form__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="todoInput"
+                class="todo-form__input"
+                placeholder="Tulis tugas baru..."
+                maxlength="120"
+                required
+              >
+            </div>
+            <button type="submit" class="btn-primary">
+              <span>Tambah</span>
+              <svg class="btn-primary__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </form>
+
+          <div class="todo-list-wrap">
+            <ul class="todo-list" id="todoList" aria-label="Daftar tugas" aria-live="polite">
+              <!-- Tasks rendered by JavaScript -->
+            </ul>
+            <div class="empty-state" id="todoEmpty">
+              <div class="empty-state__icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M9 14l2 2 4-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <p class="empty-state__title">Belum ada tugas</p>
+              <p class="empty-state__text">Tambahkan tugas pertama Anda dan mulai produktif hari ini.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Notes Card -->
+        <section class="card notes-card reveal reveal-delay-5" aria-labelledby="notes-label">
+          <div class="card__header">
+            <div class="card__title-wrap">
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <div>
+                <p class="card__label" id="notes-label">Catatan Harian</p>
+                <p class="card__hint">Tulis ide, rencana, atau pengingat</p>
+              </div>
+            </div>
+            <div class="notes-status" id="notesStatus">
+              <span class="notes-status__dot" aria-hidden="true"></span>
+              <span class="notes-status__text" id="notesStatusText">Tersimpan</span>
+            </div>
+          </div>
+
+          <div class="notes-body">
+            <label class="sr-only" for="notesInput">Catatan harian</label>
+            <textarea
+              id="notesInput"
+              class="notes-textarea"
+              placeholder="Tulis catatan Anda di sini...&#10;&#10;Contoh:&#10;• Prioritas utama hari ini&#10;• Ide yang ingin diingat&#10;• Hal kecil yang perlu diselesaikan"
+              spellcheck="false"
+            ></textarea>
+          </div>
+
+          <div class="notes-footer">
+            <div class="notes-footer__left">
+              <span class="notes-meta" id="notesMeta">0 karakter</span>
+              <span class="notes-footer__hint">Disimpan otomatis</span>
+            </div>
+            <button type="button" class="btn-ghost" id="clearNotesBtn" aria-label="Bersihkan catatan">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Bersihkan</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer reveal reveal-delay-6">
+      <p class="footer__text">Dibuat untuk membantu hari Anda lebih teratur.</p>
+      <p class="footer__meta">Personal Dashboard <span class="footer__sep" aria-hidden="true">•</span> <span id="footerYear"></span></p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
