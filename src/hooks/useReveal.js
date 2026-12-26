@@ -23,7 +23,7 @@ export function useReveal() {
         )
 
     const scan = () => {
-      const els = Array.from(document.querySelectorAll('.reveal:not(.is-visible)'))
+      const els = Array.from(document.querySelectorAll('.reveal:not(.is-visible), .clip-reveal:not(.is-visible)'))
       if (!els.length) return
       if (reduced) { revealAll(els); return }
       els.forEach((el) => io.observe(el))

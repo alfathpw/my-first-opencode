@@ -58,6 +58,32 @@ export const categories = [
   'Creative Projects',
 ];
 
+export const categoryIntros = {
+  'Visual Identity': 'Branding and visual identity work exploring clear, cohesive visual systems.',
+  'Poster Series': 'Educational, campaign, and experimental posters built around visual communication.',
+  'Experimental Typography': 'Creative typography explorations treating letterforms as visual material.',
+  'Nirmana Studies': 'Two-dimensional and three-dimensional design compositions grounded in visual fundamentals.',
+  'Product Photography': 'Product and commercial photography studies in lighting, framing, and presentation.',
+  'Editorial Design': 'Layout, publication, and editorial projects focused on hierarchy and reading rhythm.',
+  'Creative Projects': 'Personal experiments and miscellaneous creative works across different media.',
+};
+
+export const categorySlug = (name) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+
+/*
+  ARTWORK GALLERY SLOTS
+  Each project (and its category page) has 8 image placeholders in `outcome`.
+  To add your own artwork, replace any URL below with a local path such as
+  '/images/my-artwork-01.jpg'. Slot 1 and slot 6 display as larger featured tiles.
+  No real artwork is claimed — every slot is labeled as a placeholder.
+*/
+export const artworkAlt = (title, index) =>
+  `${title} artwork ${String(index + 1).padStart(2, '0')} placeholder — replace with your own artwork`
+
 export const projects = [
   {
     id: 'silent-noise',
@@ -66,6 +92,7 @@ export const projects = [
     category: 'Visual Identity',
     year: '[Year]',
     format: 'Branding & Visual Identity',
+    tools: '[Add tools used]',
     cover: 'https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?q=80&w=1400&auto=format&fit=crop',
     coverAlt: 'Visual identity project cover placeholder — replace with your own artwork',
     color: '#D9CFC0',
@@ -83,8 +110,13 @@ export const projects = [
     outcome: [
       'https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?q=80&w=1600&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1536924940846-227afb31e2a5?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1533158326339-7f3cf2404354?q=80&w=1200&auto=format&fit=crop',
     ],
-    outcomeAlt: ['Visual identity outcome placeholder — replace with your own artwork', 'Visual identity detail placeholder — replace with your own artwork'],
   },
   {
     id: 'rasa',
@@ -93,6 +125,7 @@ export const projects = [
     category: 'Poster Series',
     year: '[Year]',
     format: 'Educational, Campaign & Experimental Posters',
+    tools: '[Add tools used]',
     cover: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1400&auto=format&fit=crop',
     coverAlt: 'Poster series cover placeholder — replace with your own artwork',
     color: '#DDD3C6',
@@ -110,8 +143,13 @@ export const projects = [
     outcome: [
       'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1600&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1561214115-f2f134cc4912?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1541961017774-22349e4a1262?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1602143407151-7111542de6e8?q=80&w=1200&auto=format&fit=crop',
     ],
-    outcomeAlt: ['Poster series outcome placeholder — replace with your own artwork', 'Poster series detail placeholder — replace with your own artwork'],
   },
   {
     id: 'fragmented-forms',
@@ -120,6 +158,7 @@ export const projects = [
     category: 'Experimental Typography',
     year: '[Year]',
     format: 'Creative Typography Exploration',
+    tools: '[Add tools used]',
     cover: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1400&auto=format&fit=crop',
     coverAlt: 'Experimental typography cover placeholder — replace with your own artwork',
     color: '#D4D8D7',
@@ -137,8 +176,13 @@ export const projects = [
     outcome: [
       'https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1600&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1618004912476-29818d81ae2e?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1545235617-9465d2a55698?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1519690889869-e705e59f72e1?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1554189097-ffe88e998a2b?q=80&w=1200&auto=format&fit=crop',
     ],
-    outcomeAlt: ['Experimental typography outcome placeholder — replace with your own artwork', 'Experimental typography detail placeholder — replace with your own artwork'],
   },
   {
     id: 'ordinary-objects',
@@ -147,6 +191,7 @@ export const projects = [
     category: 'Nirmana Studies',
     year: '[Year]',
     format: '2D & 3D Design Compositions',
+    tools: '[Add tools used]',
     cover: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1400&auto=format&fit=crop',
     coverAlt: 'Nirmana studies cover placeholder — replace with your own artwork',
     color: '#E2DDD6',
@@ -164,8 +209,13 @@ export const projects = [
     outcome: [
       'https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1600&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?q=80&w=1200&auto=format&fit=crop',
     ],
-    outcomeAlt: ['Nirmana study outcome placeholder — replace with your own artwork', 'Nirmana study detail placeholder — replace with your own artwork'],
   },
   {
     id: 'in-between',
@@ -174,6 +224,7 @@ export const projects = [
     category: 'Product Photography',
     year: '[Year]',
     format: 'Product & Commercial Photography',
+    tools: '[Add tools used]',
     cover: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=1400&auto=format&fit=crop',
     coverAlt: 'Product photography cover placeholder — replace with your own artwork',
     color: '#DCD6CC',
@@ -191,8 +242,13 @@ export const projects = [
     outcome: [
       'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=1600&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1473186505569-9c61870c11f9?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1519682337058-a94d519337bc?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1495707902641-75cac588d2e9?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=1200&auto=format&fit=crop',
     ],
-    outcomeAlt: ['Product photography outcome placeholder — replace with your own artwork', 'Product photography detail placeholder — replace with your own artwork'],
   },
   {
     id: 'bloom-signal',
@@ -201,6 +257,7 @@ export const projects = [
     category: 'Editorial Design',
     year: '[Year]',
     format: 'Layout, Publication & Editorial Projects',
+    tools: '[Add tools used]',
     cover: 'https://images.unsplash.com/photo-1549490349-8643362247b5?q=80&w=1400&auto=format&fit=crop',
     coverAlt: 'Editorial design cover placeholder — replace with your own artwork',
     color: '#D6D0CB',
@@ -218,8 +275,13 @@ export const projects = [
     outcome: [
       'https://images.unsplash.com/photo-1549490349-8643362247b5?q=80&w=1600&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1574169208507-84376144848b?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1524578271613-d550eacf6090?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?q=80&w=1200&auto=format&fit=crop',
     ],
-    outcomeAlt: ['Editorial design outcome placeholder — replace with your own artwork', 'Editorial design detail placeholder — replace with your own artwork'],
   },
   {
     id: 'market-day',
@@ -228,6 +290,7 @@ export const projects = [
     category: 'Creative Projects',
     year: '[Year]',
     format: 'Personal Experiments & Creative Works',
+    tools: '[Add tools used]',
     cover: 'https://images.unsplash.com/photo-1523726491678-bf852e717f6a?q=80&w=1400&auto=format&fit=crop',
     coverAlt: 'Creative projects cover placeholder — replace with your own artwork',
     color: '#DDD5C8',
@@ -245,8 +308,13 @@ export const projects = [
     outcome: [
       'https://images.unsplash.com/photo-1523726491678-bf852e717f6a?q=80&w=1600&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1558655146-9f40138edfeb?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1546868871-7041f2a55e12?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?q=80&w=1200&auto=format&fit=crop',
     ],
-    outcomeAlt: ['Creative project outcome placeholder — replace with your own artwork', 'Creative project detail placeholder — replace with your own artwork'],
   },
 ];
 

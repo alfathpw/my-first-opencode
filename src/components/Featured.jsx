@@ -19,7 +19,7 @@ export default function Featured({ onOpen }) {
       <div className="section-inner">
         <div className="section-header">
           <div className="section-header__left reveal">
-            <span className="section-index">01 / Selected</span>
+            <span className="section-index">02 / Selected</span>
             <h2 className="section-heading">
               <span className="line">Featured</span>
               <span className="line"><em>works.</em></span>
@@ -36,25 +36,29 @@ export default function Featured({ onOpen }) {
           {featured.map((p, i) => (
             <a
               key={p.id}
-              className={`featured-item reveal reveal-delay-${Math.min(i + 1, 4)}`}
+              className="featured-item"
               href={`#project-${p.id}`}
               onClick={(e) => { e.preventDefault(); onOpen(p.id) }}
             >
-              <div className="featured-index">
+              <div className="featured-index reveal">
                 <span>{p.index}</span>
               </div>
-              <div className="featured-media">
+              <div className="featured-media reveal reveal--slide-left">
                 <img src={p.cover} alt={p.coverAlt} loading="lazy" decoding="async" width="1400" height="1750" />
               </div>
               <div className="featured-body">
-                <p className="featured-meta">
+                <p className="featured-meta reveal reveal--slide-right reveal-delay-1">
                   <span>{p.category}</span>
                   <span className="dot" aria-hidden="true">/</span>
                   <span>{p.year}</span>
                 </p>
-                <h3 className="featured-title">{p.title}</h3>
-                <p className="featured-desc">{p.overview}</p>
-                <span className="featured-cta">
+                <h3 className="featured-title reveal reveal--slide-right reveal-delay-2">
+                  {p.title.split(' ').map((word, wi) => (
+                    <span className="line" key={wi}>{word}</span>
+                  ))}
+                </h3>
+                <p className="featured-desc reveal reveal--slide-right reveal-delay-3">{p.overview}</p>
+                <span className="featured-cta reveal reveal--slide-right reveal-delay-4">
                   <span>View project</span>
                   <span className="arrow" aria-hidden="true">&rarr;</span>
                 </span>

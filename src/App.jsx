@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Featured from './components/Featured'
@@ -8,91 +8,185 @@ import Skills from './components/Skills'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ProjectPage from './components/ProjectPage'
+import CategoryPage from './components/CategoryPage'
+import Marquee from './components/Marquee'
+import CustomCursor from './components/CustomCursor'
 import { useReveal } from './hooks/useReveal'
-import { projects, profile, site } from './data/content'
+import { useMotion } from './hooks/useMotion'
+import { categories, categorySlug, projects, profile, site } from './data/content'
 
-function getProjectFromHash() {
+const detailCategories = categories.filter((c) => c !== 'All')
+const categoryFromSlug = (slug) => detailCategories.find((c) => categorySlug(c) === slug) || null
+
+function parseRoute() {
   const hash = window.location.hash || ''
-  const m = hash.match(/^#project-(.+)$/)
-  if (!m) return null
-  return projects.some((p) => p.id === m[1]) ? m[1] : null
+  const project = hash.match(/^#project-(.+)$/)
+  if (project && projects.some((p) => p.id === project[1])) {
+    return { type: 'project', value: project[1] }
+  }
+  const category = hash.match(/^#category-(.+)$/)
+  if (category) {
+    const name = categoryFromSlug(category[1])
+    if (name) return { type: 'category', value: name }
+  }
+  return { type: 'home', value: null }
 }
 
+const EXIT_MS = 280
+
 export default function App() {
-  const [activeProject, setActiveProject] = useState(() => getProjectFromHash())
+  const [route, setRoute] = useState(parseRoute)
+  const [wipe, setWipe] = useState(false)
+  const mainRef = useRef(null)
+  const exitTimer = useRef(null)
+  const wipeTimer = useRef(null)
 
   useReveal()
+  useMotion()
 
   useEffect(() => {
-    const onHash = () => setActiveProject(getProjectFromHash())
+    const onHash = () => {
+      clearTimeout(exitTimer.current)
+      mainRef.current?.classList.remove('is-leaving')
+      setRoute((prev) => {
+        const next = parseRoute()
+        return prev.type === next.type && prev.value === next.value ? prev : next
+      })
+    }
     window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
+    window.addEventListener('popstate', onHash)
+    return () => {
+      window.removeEventListener('hashchange', onHash)
+      window.removeEventListener('popstate', onHash)
+      clearTimeout(exitTimer.current)
+      clearTimeout(wipeTimer.current)
+    }
   }, [])
 
-  // Direct links / refresh: land at top of the project "page".
+  // Smooth entrance on every route change (clicks, back/forward, direct links).
   useEffect(() => {
-    if (activeProject) window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [activeProject])
+    const main = mainRef.current
+    if (!main) return
+    main.classList.remove('is-leaving', 'page-enter')
+    void main.offsetWidth
+    main.classList.add('page-enter')
+    const t = setTimeout(() => main.classList.remove('page-enter'), 560)
+    return () => clearTimeout(t)
+  }, [route])
 
-  // When navigating to a section hash (e.g. #works) from a project page, scroll after home renders.
+  const withExit = useCallback((commit) => {
+    const main = mainRef.current
+    if (!main || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      commit()
+      return
+    }
+    clearTimeout(exitTimer.current)
+    clearTimeout(wipeTimer.current)
+    setWipe(false)
+    void document.body.offsetWidth
+    setWipe(true)
+    main.classList.add('is-leaving')
+    exitTimer.current = setTimeout(() => {
+      main.classList.remove('is-leaving')
+      commit()
+    }, EXIT_MS)
+    wipeTimer.current = setTimeout(() => setWipe(false), 700)
+  }, [])
+
+  // Direct links / refresh: land at top of the detail page.
   useEffect(() => {
-    if (activeProject) return
+    if (route.type !== 'home') window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [route])
+
+  // When navigating to a section hash (e.g. #works) from a detail page, scroll after home renders.
+  useEffect(() => {
+    if (route.type !== 'home') return
     const hash = window.location.hash || ''
-    if (!hash || hash.startsWith('#project-')) return
+    if (!hash) return
     const id = hash.replace('#', '')
     const scroll = () => {
       const el = document.getElementById(id)
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
-    // Double rAF ensures DOM is painted after route switch.
     requestAnimationFrame(() => requestAnimationFrame(scroll))
-  }, [activeProject])
+  }, [route])
 
-  // Keep document title/description in sync for project "pages".
   useEffect(() => {
-    const current = projects.find((p) => p.id === activeProject)
-    document.title = current
-      ? `${current.title} — ${profile.name}`
-      : (site.title && site.title !== '[YOUR NAME] — Visual Communication Design' ? site.title : `${profile.name} — Visual Communication Design`)
+    if (route.type === 'category') return // CategoryPage sets its own title/description
+    const current = projects.find((p) => p.id === route.value)
+    document.title = current ? `${current.title} — ${profile.name}` : site.title
     const meta = document.querySelector('meta[name="description"]')
     if (meta) meta.setAttribute('content', current ? current.overview : site.description)
-  }, [activeProject])
+  }, [route])
+
+  const navigateTo = useCallback((hash) => {
+    if (window.location.hash === hash) return
+    withExit(() => { window.location.hash = hash })
+  }, [withExit])
 
   const openProject = useCallback((id) => {
     if (!projects.some((p) => p.id === id)) return
-    // Hash gives each project a real, shareable URL (#project-id).
-    window.location.hash = `#project-${id}`
-  }, [])
+    navigateTo(`#project-${id}`)
+  }, [navigateTo])
 
-  const closeProject = useCallback(() => {
-    history.pushState(null, '', '#works')
-    setActiveProject(null)
-    window.dispatchEvent(new Event('hashchange'))
-    requestAnimationFrame(() => {
-      const works = document.getElementById('works')
-      if (works) works.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const openCategory = useCallback((slugOrName) => {
+    const name = categoryFromSlug(slugOrName) || (detailCategories.includes(slugOrName) ? slugOrName : null)
+    if (name) navigateTo(`#category-${categorySlug(name)}`)
+  }, [navigateTo])
+
+  const detailNavigate = useCallback((target) => {
+    if (typeof target !== 'string') return
+    if (target.startsWith('category:')) openCategory(target.slice(9))
+    else openProject(target)
+  }, [openCategory, openProject])
+
+  const closeDetail = useCallback(() => {
+    withExit(() => {
+      history.pushState(null, '', '#works')
+      setRoute({ type: 'home', value: null })
+      window.dispatchEvent(new Event('hashchange'))
+      requestAnimationFrame(() => {
+        const works = document.getElementById('works')
+        if (works) works.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      })
     })
-  }, [])
-
-  const isProject = Boolean(activeProject)
+  }, [withExit])
 
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
+      <div className="scroll-progress" aria-hidden="true" />
+      <CustomCursor />
+      <div className={`route-wipe ${wipe ? 'is-active' : ''}`} aria-hidden="true" />
       <Header />
-      <main id="main">
-        {isProject ? (
+      <main id="main" ref={mainRef}>
+        {route.type === 'project' ? (
           <ProjectPage
-            projectId={activeProject}
-            onClose={closeProject}
-            onNavigate={openProject}
+            projectId={route.value}
+            onClose={closeDetail}
+            onNavigate={detailNavigate}
+          />
+        ) : route.type === 'category' ? (
+          <CategoryPage
+            category={route.value}
+            onClose={closeDetail}
+            onNavigate={detailNavigate}
           />
         ) : (
           <>
             <Hero />
-            <Featured onOpen={openProject} />
             <About />
-            <Works onOpen={openProject} />
+            <Marquee
+              tone="lime"
+              items={['Type as image', 'Form follows feeling', 'Visual systems', 'Design with intent', 'Color is a voice']}
+            />
+            <Featured onOpen={openProject} />
+            <Works onOpenCategory={openCategory} />
+            <Marquee
+              tone="coral"
+              reverse
+              items={['Poster experiments', 'Identity in motion', 'Editorial rhythm', 'Nirmana studies', 'Every frame matters']}
+            />
             <Skills />
             <Contact />
           </>

@@ -1,4 +1,5 @@
 import { profile, projects } from '../data/content'
+import KineticText from './KineticText'
 
 export default function Hero() {
   const total = String(projects.length).padStart(2, '0')
@@ -17,6 +18,12 @@ export default function Hero() {
 
   return (
     <section className="hero" id="home" aria-label="Introduction">
+      <div className="hero-bg" aria-hidden="true">
+        <span className="blob blob--float-a hero-blob--blue" />
+        <span className="blob blob--float-b hero-blob--coral" />
+        <span className="blob blob--float-c hero-blob--lime" />
+        <span className="hero-star">✳</span>
+      </div>
       <div className="hero-inner">
         <div className="hero-top reveal">
           <div className="hero-top-left">
@@ -31,16 +38,16 @@ export default function Hero() {
           </div>
         </div>
 
-        <h1 className="hero-title reveal reveal-delay-1">
-          <span className="hero-title-line">{profile.firstName}</span>
-          <span className="hero-title-line hero-title-line--indent">{profile.lastName}</span>
+        <h1 className="hero-title">
+          <span className="hero-title-line"><KineticText text={profile.firstName} by="char" start={0} /></span>
+          <span className="hero-title-line hero-title-line--indent"><KineticText text={profile.lastName} by="char" start={profile.firstName.length} /></span>
         </h1>
 
         <div className="hero-grid">
           <div className="hero-intro-block reveal reveal-delay-2">
             <p className="hero-intro">{profile.intro}</p>
             <div className="hero-actions">
-              <a className="inline-link" href="#works" onClick={(e) => handleScroll(e, '#works')}>
+              <a className="inline-link" data-magnetic href="#works" onClick={(e) => handleScroll(e, '#works')}>
                 <span>View selected works</span>
                 <span className="arrow" aria-hidden="true">&darr;</span>
               </a>
@@ -67,17 +74,18 @@ export default function Hero() {
           </div>
 
           <figure className="hero-figure reveal reveal-delay-3">
-            <div className="hero-figure-frame img-reveal">
+            <div className="hero-figure-frame img-reveal" data-parallax="0.05">
               <img
                 src={profile.heroImage}
                 alt={profile.heroImageAlt}
                 loading="eager"
-                fetchPriority="high"
+                fetchpriority="high"
                 decoding="async"
                 width="1600"
                 height="2000"
               />
             </div>
+            <span className="hero-badge" aria-hidden="true">DKV<br />Studio</span>
             <figcaption className="hero-figure-caption">
               <span>{profile.heroImageCaption}</span>
               <span>Fig. 01</span>

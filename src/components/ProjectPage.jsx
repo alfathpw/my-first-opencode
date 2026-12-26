@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import { projects } from '../data/content'
+import { categorySlug, projects } from '../data/content'
+import ArtworkGallery from './ArtworkGallery'
 
 export default function ProjectPage({ projectId, onClose, onNavigate }) {
   const index = projects.findIndex((p) => p.id === projectId)
@@ -10,7 +11,9 @@ export default function ProjectPage({ projectId, onClose, onNavigate }) {
   }, [projectId])
 
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    const onKey = (e) => {
+      if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('.lightbox')) onClose()
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
@@ -23,7 +26,7 @@ export default function ProjectPage({ projectId, onClose, onNavigate }) {
     <article className="project-page" aria-label={project.title}>
       <div className="project-page-inner">
         <div className="project-page-top">
-          <button type="button" className="back-link" onClick={onClose}>
+          <button type="button" className="back-link" data-magnetic onClick={onClose}>
             <span aria-hidden="true">&larr;</span> Back to works
           </button>
           <span className="meta-line">{project.index} / {String(projects.length).padStart(2, '0')}</span>
@@ -33,18 +36,24 @@ export default function ProjectPage({ projectId, onClose, onNavigate }) {
           <p className="modal-meta">
             <span>{project.index}</span>
             <span className="dot" aria-hidden="true">/</span>
-            <span>{project.category}</span>
+            <a
+              className="modal-category-link"
+              href={`#category-${categorySlug(project.category)}`}
+              onClick={(e) => { e.preventDefault(); onNavigate(`category:${project.category}`) }}
+            >
+              {project.category} &nearr;
+            </a>
             <span className="dot" aria-hidden="true">/</span>
-            <span>{project.year}</span>
+            <span>Year: {project.year}</span>
             <span className="dot" aria-hidden="true">/</span>
-            <span>{project.format}</span>
+            <span>Tools: {project.tools || '[Add tools used]'}</span>
           </p>
           <h1 className="modal-title">{project.title}</h1>
           <p className="modal-overview">{project.overview}</p>
         </div>
 
         <div className="modal-cover">
-          <img src={project.cover} alt={project.coverAlt} decoding="async" fetchPriority="high" width="1600" height="1000" />
+          <img src={project.cover} alt={project.coverAlt} decoding="async" fetchpriority="high" width="1600" height="1000" />
         </div>
 
         <div className="modal-body-grid">
@@ -75,23 +84,7 @@ export default function ProjectPage({ projectId, onClose, onNavigate }) {
             <h2 className="modal-outcome-title">Final artwork</h2>
             <span className="meta-line">Selected visuals</span>
           </div>
-          <div className="modal-gallery">
-            {project.outcome.map((src, i) => (
-              <figure key={src + i}>
-                <div className="gallery-img">
-                  <img
-                    src={src}
-                    alt={(project.outcomeAlt && project.outcomeAlt[i]) || `${project.title} visual ${i + 1}`}
-                    loading="lazy"
-                    decoding="async"
-                    width="1600"
-                    height="2000"
-                  />
-                </div>
-                <figcaption>{(project.outcomeAlt && project.outcomeAlt[i]) || `${project.title} — visual ${i + 1}`}</figcaption>
-              </figure>
-            ))}
-          </div>
+          <ArtworkGallery images={project.outcome} title={project.title} outcomeAlt={project.outcomeAlt} />
         </div>
 
         <div className="modal-footer">

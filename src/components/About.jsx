@@ -25,7 +25,7 @@ export default function About() {
 
           <div className="about-content">
             <div className="reveal">
-              <span className="section-index">02 / About</span>
+              <span className="section-index">01 / About</span>
               <p className="eyebrow">The person behind the work</p>
               <h2 className="about-lead">{profile.aboutLead}</h2>
             </div>

@@ -1,7 +1,20 @@
 /* ============ ABOUT ============ */
 .about {
-  background: #F2EEE7;
-  border-top: 2px solid rgba(113, 140, 120, 0.25);
+  background: #E9E2FF;
+  background: color-mix(in srgb, var(--lavender) 28%, var(--white));
+  color: var(--navy);
+  border-top: 2px solid var(--navy);
+}
+.about::before {
+  content: '';
+  position: absolute;
+  width: clamp(180px, 22vw, 340px);
+  height: clamp(180px, 22vw, 340px);
+  border-radius: 50%;
+  background: var(--lime);
+  opacity: 0.45;
+  bottom: -120px; left: -90px;
+  pointer-events: none;
 }
 .about-grid {
   display: grid;
@@ -12,31 +25,42 @@
 .about-portrait { margin: 0; position: relative; }
 .about-portrait-frame {
   aspect-ratio: 3 / 4;
-  background: #D8D4C9;
+  background: var(--blue);
+  border: 2px solid var(--navy);
+  box-shadow: 12px 12px 0 var(--lime);
+  position: relative;
+}
+.about-portrait-frame::before {
+  content: '';
+  position: absolute;
+  inset: -14px 14px 14px -14px;
+  background: var(--coral);
+  z-index: -1;
 }
 .about-portrait-frame img {
-  filter: saturate(0) contrast(1.06) brightness(0.97);
+  filter: saturate(0.2) contrast(1.06);
   transition: transform 1200ms var(--ease-out), filter 800ms ease;
 }
 .about-portrait:hover .about-portrait-frame img {
-  transform: scale(1.015);
-  filter: saturate(0.15) contrast(1.02) brightness(0.99);
+  transform: scale(1.03);
+  filter: saturate(1) contrast(1.02);
 }
 .about-portrait-note {
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  margin-top: 16px;
+  margin-top: 22px;
   font-size: 12px;
   line-height: 1.7;
-  color: var(--ink-muted);
+  color: var(--navy);
   max-width: 340px;
 }
 .about-portrait-note .note-index {
   font-family: var(--display);
   font-size: 11px;
+  font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--sage);
+  color: var(--blue);
   flex-shrink: 0;
   padding-top: 2px;
 }
@@ -44,12 +68,14 @@
 .about-content { padding-top: clamp(0px, 2vw, 24px); }
 .about-lead {
   font-family: var(--serif);
-  font-size: clamp(1.7rem, 3.2vw, 2.8rem);
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: var(--ink);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 3.4vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--navy);
   margin: 22px 0 28px;
   max-width: 640px;
+  text-wrap: balance;
 }
 .about-body { margin-bottom: 36px; }
 .about-body p {
@@ -66,37 +92,39 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 32px;
   padding: 28px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border-top: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
   margin-bottom: 32px;
 }
 .detail-block { min-width: 0; }
 .detail-label {
   display: block;
+  font-family: var(--display);
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--blue);
   margin-bottom: 16px;
 }
-.detail-block:last-child .detail-label { color: var(--sage); }
+.detail-block:last-child .detail-label { color: var(--coral); }
 .detail-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .detail-list li {
   font-size: 14px;
   line-height: 1.7;
-  color: var(--ink-muted);
-  padding-left: 14px;
+  color: var(--navy);
+  padding-left: 16px;
   position: relative;
 }
 .detail-list li::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 0.7em;
-  width: 5px;
-  height: 1px;
-  background: var(--accent);
+  top: 0.65em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--coral);
 }
 
 .philosophy-list {
@@ -111,7 +139,7 @@
   grid-template-columns: 110px minmax(0, 1fr);
   gap: 18px;
   padding: 12px 0;
-  border-bottom: 1px solid #DDD7CA;
+  border-bottom: 1px solid rgba(23, 23, 46, 0.2);
   align-items: baseline;
 }
 .philosophy-list li:first-child { padding-top: 0; }
@@ -119,7 +147,8 @@
 .philosophy-name {
   font-family: var(--serif);
   font-size: 1.1rem;
-  color: var(--ink);
+  font-weight: 800;
+  color: var(--navy);
 }
 .philosophy-text {
   font-size: 13px;
@@ -134,15 +163,17 @@
 }
 .signature-mark {
   font-family: var(--serif);
-  font-size: 2rem;
-  color: var(--accent);
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--coral);
   line-height: 1;
 }
 .signature-name {
   display: block;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
   margin-bottom: 4px;
 }
 .signature-role {
@@ -159,9 +190,11 @@
 @media (max-width: 640px) {
   .about-details { grid-template-columns: 1fr; gap: 28px; }
   .philosophy-list li { grid-template-columns: 1fr; gap: 4px; }
+  .about-portrait-frame { box-shadow: 8px 8px 0 var(--lime); }
+  .about-portrait-frame::before { inset: -10px 10px 10px -10px; }
 }
 @media (max-width: 560px) {
-  .about-lead { font-size: clamp(1.5rem, 7vw, 2rem); line-height: 1.35; }
+  .about-lead { font-size: clamp(1.5rem, 7vw, 2rem); line-height: 1.25; }
   .about-body p { font-size: 14px; line-height: 1.85; }
   .about-portrait-note { max-width: none; }
 }
